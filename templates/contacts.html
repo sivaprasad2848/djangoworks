@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+</head>
+<body>
+    <h1>Contacts Display</h1>
+    <table>
+        <!--Pasted-->
+          {% for contact in contact_data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ contact.name }}</td>
+      <td>{{ contact.email }}</td>
+      <td>{{ contact.mobile }}</td>
+      <td>{{contact.subject}}</td>
+      <td>{{contact.message}}</td>
+    </tr>
+    {% endfor %}
+        <!--Pasted-->
+    </table>
+</body>
+</html>

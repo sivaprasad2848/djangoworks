@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" action="/cb/contact_update/">
+        {% csrf_token %}
+    <table align="center" cellpadding="10" cellspacing="10">
+        <input type="hidden" name="txtId" value="{{contact_data.id}}">
+        <tr><td>Contact Entry</td></tr>
+        <tr><td><input type="text" name="txtName" value={{contact_data.name}}></td></tr>
+        <tr><td><input type="email" name="txtEmail" value={{contact_data.email}}></td></tr>
+        <tr><td><input type="mobile" name="txtMobile" value={{contact_data.mobile}}></td></tr>
+        
+        <tr><td><input type="submit" value="Update"></td></tr>
+        <tr><td><a href="{% url 'index' %}"> Return</a></td></tr>
+    </table>
+    </form>
+</body>
+</html>

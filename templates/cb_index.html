@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <table align="center" border="1">
+    <tr><td><p>
+        {% if message %}
+        {{message}}
+        {% endif %}
+    </p></td></tr>
+    <tr><td colspan="5">Contact List</td></tr>
+    <tr><td colspan="5"><a href="{% url 'contact_create' %}">Create New Contact</a></td></tr>
+    <tr>
+        <td>SlNo</td>
+        <td>Name</td>
+        <td>Email</td>
+        <td>Mobile</td>
+        <td>Action</td>
+    </tr>
+    {% for item in contact_data%}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{item.name}}</td>
+        <td>{{item.email}}</td>
+        <td>{{item.mobile}}</td>
+        <td><a href="{% url 'contact_edit' item.id %}">Edit</a>/<a href="{% url 'contact_delete' item.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}
+
+   </table>
+</body>
+</html>

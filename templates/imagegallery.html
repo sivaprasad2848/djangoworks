@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+</head>
+<body>
+
+<h2>Image Gallery</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    {% for img in image_data %}
+        <div style="border:1px solid #ccc; padding:10px; width:220px; text-align:center;">
+            
+            <!-- Image from URL -->
+            <img src="{{ img.url_info }}" 
+                 alt="{{ img.title }}" 
+                 style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+            
+            <!-- Title -->
+            <h4>{{ img.title }}</h4>
+
+        </div>
+    {% empty %}
+        <p>No images found.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

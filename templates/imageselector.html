@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post"  action="/images/upload_data/" enctype="multipart/form-data">
+        {% csrf_token %}
+    <p align="center">
+        <input type="text" name="title"><br>
+        <input type="file" name="filImage"><br>
+        <input type="submit" value="Upload">
+    </p>
+    </form>
+
+</body>
+</html>

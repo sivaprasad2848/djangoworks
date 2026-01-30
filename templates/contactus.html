@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>This is Contact Us</h1>
+    <form method="post" action="/submitdata/">
+        {% csrf_token %}
+    <p align="center">
+        <input type="text" name="txtName" placeholder="Name"><br>
+        <input type="email" name="txtEmail" placeholder="Email"><br>
+        <input type="number" name="txtMobile" placeholder="Mobile"><br>
+        <input type="text" name="txtSubject" placeholder="Subject"><br>
+        <textarea name="txtMsg" placeholder="Message" rows="5" cols="30"></textarea><br>
+        <input type="submit" value="Enter">
+    </p>
+    </form>
+</body>
+</html>

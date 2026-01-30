@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body { font-family: Arial; }
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px #ddd;
+        }
+    </style>
+</head>
+<body>
+   
+     <h2>Project List</h2>
+
+    {% for project in project_data %}
+        <div class="card">
+            <h3>{{ project.1 }}</h3>
+            <p><strong>ID:</strong> {{ project.0 }}</p>
+            <p>{{ project.2 }}</p>
+        </div>
+    {% empty %}
+        <p>No projects available.</p>
+    {% endfor %}
+
+</body>
+</html>
